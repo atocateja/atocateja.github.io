@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A tocateja</title>
+  <meta name="description" content="Haga la compra en el mercado y pague con su monedero, a su ritmo. Un juego tranquilo para personas mayores.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="A tocateja">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="A tocateja: pagar en el mercado">
+  <meta property="og:description" content="Haga la compra en el mercado y pague con su monedero, a su ritmo.">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#2f5d4a">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="A tocateja">
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="toldo" aria-hidden="true"></div>
+
+  <main id="app">
+    <!-- INICIO -->
+    <section id="pantalla-inicio" class="pantalla pantalla-inicio" aria-labelledby="titulo-app">
+      <img class="logo-grande" src="icons/icon.svg" alt="" width="168" height="168">
+      <h1 id="titulo-app" class="titulo-app" tabindex="-1">A tocateja</h1>
+      <p class="lema">Haga la compra en el mercado y pague con su monedero, a su ritmo.</p>
+      <button type="button" class="boton boton-principal boton-ancho" id="btn-empezar">Empezar la compra</button>
+      <button type="button" class="boton-discreto" id="btn-sonido" aria-pressed="false">Sonido de monedas: <span id="estado-sonido">no</span></button>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="pantalla-juego" class="pantalla pantalla-juego" hidden aria-label="La compra">
+      <header class="barra">
+        <button type="button" class="boton-discreto" id="btn-inicio">Inicio</button>
+        <p class="marca"><img src="icons/icon.svg" alt="" width="34" height="34"> <span class="marca-nombre">A tocateja</span></p>
+        <ol class="puntos" id="puntos" aria-label="Compras"></ol>
+      </header>
+
+      <section class="puesto" id="puesto" aria-labelledby="frase">
+        <div class="producto" id="producto"></div>
+        <div class="pedido">
+          <p class="dice">La tendera le dice:</p>
+          <p class="frase" id="frase" tabindex="-1"></p>
+          <p class="pizarra"><span id="precio"></span></p>
+        </div>
+      </section>
+
+      <section class="mostrador" id="mostrador" aria-labelledby="et-mostrador">
+        <div class="mostrador-cab">
+          <h2 id="et-mostrador">En el mostrador ha puesto:</h2>
+          <p class="total" id="total" aria-live="polite" aria-atomic="true"><span class="solo-lector">En el mostrador: </span><span id="total-cifra">0 €</span></p>
+        </div>
+        <div class="mesa" id="mesa" tabindex="-1" aria-label="Dinero del mostrador">
+          <p class="mesa-vacia" id="mesa-vacia">Toque el dinero de su monedero para dejarlo aquí.</p>
+        </div>
+        <p class="mesa-nota">Si se equivoca, toque una moneda o un billete del mostrador para recogerlo.</p>
+      </section>
+
+      <section class="monedero" aria-labelledby="et-monedero">
+        <h2 id="et-monedero">Su monedero</h2>
+        <div class="billetes" id="billetes" role="group" aria-label="Billetes"></div>
+        <div class="monedas" id="monedas" role="group" aria-label="Monedas"></div>
+      </section>
+
+      <div class="acciones">
+        <button type="button" class="boton boton-secundario" id="btn-recoger">Recoger todo</button>
+        <button type="button" class="boton boton-principal" id="btn-pagar">Pagar</button>
+      </div>
+
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      <p class="solo-lector" id="anuncio" aria-live="polite"></p>
+    </section>
+
+    <!-- FINAL -->
+    <section id="pantalla-fin" class="pantalla pantalla-fin" hidden aria-labelledby="titulo-fin">
+      <img class="logo-medio" src="icons/icon.svg" alt="" width="112" height="112">
+      <h1 class="titulo-fin" id="titulo-fin" tabindex="-1">¡Cuentas claras!</h1>
+      <p class="fin-texto">Ha pagado usted las cinco compras.<br>Ya puede irse a casa con la cesta llena.</p>
+      <h2 class="cesta-titulo">En su cesta lleva:</h2>
+      <ul class="cesta" id="cesta"></ul>
+      <div class="acciones acciones-fin">
+        <button type="button" class="boton boton-principal" id="btn-otra">Hacer otra compra</button>
+        <button type="button" class="boton boton-secundario" id="btn-volver">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/monedas.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="dinero.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
