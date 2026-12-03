@@ -1,2 +1,2 @@
 # atocateja
-Juego de pagar en el emrcado
+Juego de pagar en el mercado
